@@ -1,0 +1,14 @@
+const express = require('express');
+const app = express();
+const cookieParser = require('cookie-parser');
+
+app.use(cookieParser());
+
+app.get('/' , function(req, res) {
+    res.cookie('name', 'cookie_saved');
+    res.send('cookie saved successfully');
+});
+
+
+app.listen(8080);
+
